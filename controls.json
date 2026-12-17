@@ -1,0 +1,44 @@
+{
+  "iam-root-mfa": {
+    "title": "Root user has MFA",
+    "why": "The root user can do anything in the account, so its password alone shouldn't be enough to sign in.",
+    "nist_csf_2": ["PR.AA-03"],
+    "nist_800_53_r5": ["IA-2(1)"],
+    "iso_27001_2022": ["A.8.2", "A.8.5"]
+  },
+  "iam-console-users-mfa": {
+    "title": "Console users have MFA",
+    "why": "A phished or reused password is the easiest way into a cloud console. MFA means a password alone isn't enough.",
+    "nist_csf_2": ["PR.AA-03"],
+    "nist_800_53_r5": ["IA-2(1)", "IA-2(2)"],
+    "iso_27001_2022": ["A.8.5"]
+  },
+  "iam-access-key-age": {
+    "title": "Access keys rotated within 90 days",
+    "why": "Long-lived access keys end up in scripts, laptops and repos. Rotating them limits how long a leaked key stays useful.",
+    "nist_csf_2": ["PR.AA-01"],
+    "nist_800_53_r5": ["IA-5"],
+    "iso_27001_2022": ["A.5.17"]
+  },
+  "cloudtrail-multi-region-logging": {
+    "title": "Multi-region CloudTrail logging",
+    "why": "Without API logs in every region there's no record of who did what, and that record is the first thing an investigation needs.",
+    "nist_csf_2": ["PR.PS-04"],
+    "nist_800_53_r5": ["AU-2", "AU-12"],
+    "iso_27001_2022": ["A.8.15"]
+  },
+  "s3-public-access-blocked": {
+    "title": "S3 Block Public Access",
+    "why": "Block Public Access stops a mistaken bucket policy or ACL from making data public.",
+    "nist_csf_2": ["PR.AA-05", "PR.DS-01"],
+    "nist_800_53_r5": ["AC-3"],
+    "iso_27001_2022": ["A.8.3"]
+  },
+  "s3-default-encryption": {
+    "title": "S3 default encryption",
+    "why": "Default encryption means every new object is encrypted at rest without anyone having to ask for it.",
+    "nist_csf_2": ["PR.DS-01"],
+    "nist_800_53_r5": ["SC-28", "SC-28(1)"],
+    "iso_27001_2022": ["A.8.24"]
+  }
+}
