@@ -1,0 +1,170 @@
+{
+  "generated_at": "2026-12-17T17:47:01Z",
+  "account_id": "123456789012",
+  "region": "us-east-1",
+  "counts": {
+    "PASS": 3,
+    "FAIL": 3,
+    "ERROR": 0
+  },
+  "results": [
+    {
+      "check": "iam-root-mfa",
+      "title": "Root user has MFA",
+      "status": "FAIL",
+      "summary": "The root user does not have MFA enabled.",
+      "why": "The root user can do anything in the account, so its password alone shouldn't be enough to sign in.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.AA-03"
+        ],
+        "nist_800_53_r5": [
+          "IA-2(1)"
+        ],
+        "iso_27001_2022": [
+          "A.8.2",
+          "A.8.5"
+        ]
+      },
+      "evidence": {
+        "AccountMFAEnabled": 0
+      }
+    },
+    {
+      "check": "iam-console-users-mfa",
+      "title": "Console users have MFA",
+      "status": "FAIL",
+      "summary": "1 of 2 console users have no MFA device.",
+      "why": "A phished or reused password is the easiest way into a cloud console. MFA means a password alone isn't enough.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.AA-03"
+        ],
+        "nist_800_53_r5": [
+          "IA-2(1)",
+          "IA-2(2)"
+        ],
+        "iso_27001_2022": [
+          "A.8.5"
+        ]
+      },
+      "evidence": {
+        "console_users": 2,
+        "without_mfa": [
+          "bob"
+        ]
+      }
+    },
+    {
+      "check": "iam-access-key-age",
+      "title": "Access keys rotated within 90 days",
+      "status": "PASS",
+      "summary": "No active access key is older than 90 days (1 checked).",
+      "why": "Long-lived access keys end up in scripts, laptops and repos. Rotating them limits how long a leaked key stays useful.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.AA-01"
+        ],
+        "nist_800_53_r5": [
+          "IA-5"
+        ],
+        "iso_27001_2022": [
+          "A.5.17"
+        ]
+      },
+      "evidence": {
+        "active_keys": 1,
+        "limit_days": 90,
+        "older_than_limit": []
+      }
+    },
+    {
+      "check": "cloudtrail-multi-region-logging",
+      "title": "Multi-region CloudTrail logging",
+      "status": "PASS",
+      "summary": "account-trail: multi-region and logging.",
+      "why": "Without API logs in every region there's no record of who did what, and that record is the first thing an investigation needs.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.PS-04"
+        ],
+        "nist_800_53_r5": [
+          "AU-2",
+          "AU-12"
+        ],
+        "iso_27001_2022": [
+          "A.8.15"
+        ]
+      },
+      "evidence": {
+        "trails": [
+          {
+            "name": "account-trail",
+            "home_region": "us-east-1",
+            "multi_region": true,
+            "logging": true
+          }
+        ]
+      }
+    },
+    {
+      "check": "s3-public-access-blocked",
+      "title": "S3 Block Public Access",
+      "status": "FAIL",
+      "summary": "1 of 2 buckets don't fully block public access, and the account-level setting isn't fully on.",
+      "why": "Block Public Access stops a mistaken bucket policy or ACL from making data public.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.AA-05",
+          "PR.DS-01"
+        ],
+        "nist_800_53_r5": [
+          "AC-3"
+        ],
+        "iso_27001_2022": [
+          "A.8.3"
+        ]
+      },
+      "evidence": {
+        "account_level": null,
+        "buckets": 2,
+        "not_fully_blocked": [
+          {
+            "bucket": "example-public-assets",
+            "settings_off": [
+              "BlockPublicAcls",
+              "IgnorePublicAcls",
+              "BlockPublicPolicy",
+              "RestrictPublicBuckets"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "check": "s3-default-encryption",
+      "title": "S3 default encryption",
+      "status": "PASS",
+      "summary": "Every bucket has default encryption (2 checked).",
+      "why": "Default encryption means every new object is encrypted at rest without anyone having to ask for it.",
+      "controls": {
+        "nist_csf_2": [
+          "PR.DS-01"
+        ],
+        "nist_800_53_r5": [
+          "SC-28",
+          "SC-28(1)"
+        ],
+        "iso_27001_2022": [
+          "A.8.24"
+        ]
+      },
+      "evidence": {
+        "default_encryption": {
+          "example-cloudtrail-logs": "aws:kms",
+          "example-public-assets": "AES256"
+        }
+      }
+    }
+  ]
+}
